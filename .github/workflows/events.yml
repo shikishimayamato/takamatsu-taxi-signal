@@ -4,8 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # GitHub Actionsの時刻はUTC。日本時間6:17と18:17
-    - cron: '17 21,9 * * *'
+    # 毎月1日・15日の午前4時（日本時間）
+    - cron: '0 4 1,15 * *'
+      timezone: 'Asia/Tokyo'
 permissions:
   contents: read
 concurrency:
