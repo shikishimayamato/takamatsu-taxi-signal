@@ -243,6 +243,8 @@ dialog{color:var(--ink);background:var(--surface);border:2px solid var(--line);b
 .weather-actions .rain-shortcut{min-height:48px;padding:6px 9px}
 @media(max-width:470px){.weather-strip{grid-template-columns:minmax(0,1fr) max-content;gap:6px;padding:8px}.weather-day{grid-template-columns:24px 36px minmax(0,1fr);column-gap:4px}.weather-day .weather-emoji{font-size:20px}.wx-day-label{font-size:15px}.weather-day .wx-values{font-size:clamp(15px,4.2vw,18px)}.weather-actions .rain-shortcut{font-size:13px;padding-inline:7px}}
 @media(max-width:370px){.weather-strip{gap:4px;padding:7px}.weather-day{grid-template-columns:21px 32px minmax(0,1fr);column-gap:3px}.weather-day .weather-emoji{font-size:18px}.wx-day-label{font-size:14px}.weather-day .wx-values{font-size:14px}.weather-actions .rain-shortcut{font-size:12px;padding:5px 6px}}
+
+.wx-city{min-width:0}.wx-city summary{position:relative;list-style:none;cursor:pointer;padding-inline-end:13px}.wx-city summary::-webkit-details-marker{display:none}.wx-city summary::after{content:"▾";position:absolute;right:0;bottom:0;font-size:13px}.wx-city[open] summary::after{content:"▴"}.wx-city-links{display:flex;flex-wrap:wrap;gap:2px 10px}.wx-city-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:15px;font-weight:700}
 </style>
 <title>高松タクシー・シグナル v1.0 試験版（単一HTML）</title>
 <meta name="robots" content="noindex,nofollow"></head>
@@ -254,12 +256,18 @@ dialog{color:var(--ink);background:var(--surface);border:2px solid var(--line);b
 <main class="page">
  <section class="safety" aria-label="安全上の注意"><strong>運転中は操作禁止</strong><details><summary>注意事項</summary><p>運転を停止した安全な場所で操作してください。予報・交通・催事情報は参考情報です。駐停車や営業区域の規制を遵守し、最新情報を公式サイトで確認してください。</p></details></section>
  <section class="weather-strip" aria-label="高松市の今日と明日の天気予報">
- <a class="weather-summary" href="https://weather.yahoo.co.jp/weather/jp/37/7200/37201.html" target="_blank" rel="noopener noreferrer" title="気象庁の予報値。タップするとYahoo!天気（高松市）が開きます" aria-label="気象庁の今日・明日の予報。タップするとYahoo!天気（高松市）が開きます">
+ <details class="wx-city">
+  <summary class="weather-summary" aria-label="高松の天気詳細">
   <span class="weather-days">
    <span class="weather-day"><span id="wxTodayEmoji" class="weather-emoji" aria-hidden="true">—</span><span class="wx-day-label">今日</span><strong id="wxTodayMain" class="wx-values">取得中…</strong></span>
    <span class="weather-day"><span id="wxTomorrowEmoji" class="weather-emoji" aria-hidden="true">—</span><span class="wx-day-label">明日</span><strong id="wxTomorrowMain" class="wx-values">取得中…</strong></span>
   </span>
- </a>
+ </summary>
+  <div class="wx-city-links">
+    <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=370000" target="_blank" rel="noopener noreferrer">気象庁・香川県</a>
+    <a href="https://weather.yahoo.co.jp/weather/jp/37/7200/37201.html" target="_blank" rel="noopener noreferrer">Yahoo!天気・高松市</a>
+  </div>
+</details>
  <div class="weather-actions">
   <a class="rain-shortcut" href="https://www.jma.go.jp/bosai/nowc/#zoom:9/lat:34.342/lon:134.046/colordepth:normal/elements:hrpns" target="_blank" rel="noopener noreferrer">ゲリラ豪雨</a>
  </div>
