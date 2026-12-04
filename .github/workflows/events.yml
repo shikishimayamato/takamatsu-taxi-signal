@@ -53,6 +53,10 @@ jobs:
         run: python scripts/fetch_toonice.py
       - name: ゆめタウン高松の公式催事を取得して統合
         run: python scripts/fetch_youme_takamatsu.py
+      - name: イオンモール高松の公式催事を取得して統合
+        run: |
+          python scripts/test_aeon_takamatsu.py
+          python scripts/fetch_aeon_takamatsu.py
       - name: 公渕森林公園の公式催事を取得して統合
         run: python scripts/fetch_kinbuchi_park.py
       - name: 香川県立図書館の公式行事を取得して統合
@@ -167,3 +171,4 @@ jobs:
       - name: サイトを更新
         id: deployment
         uses: actions/deploy-pages@v4
+
